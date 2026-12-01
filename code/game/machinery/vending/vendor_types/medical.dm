@@ -15,7 +15,7 @@
 	unacidable = TRUE
 
 /obj/structure/medical_supply_link/ex_act(severity, direction)
-	return FALSE
+	return
 
 /obj/structure/medical_supply_link/Initialize()
 	. = ..()
@@ -566,6 +566,8 @@
 	if(vend_flags & VEND_STOCK_DYNAMIC)
 		return
 	if(Check_WO())
+		return
+	if(istype(get_area(src), /area/forward_base))
 		return
 	var/turf/location = get_turf(src)
 	if(location && is_ground_level(location.z))

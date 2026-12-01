@@ -142,6 +142,16 @@
 /// Example trait
 // #define TRAIT_X "t_x"
 
+//-- atom traits --
+/// This item can be ignited by items that can ignite (have the trait TRAIT_IGNITES)
+#define TRAIT_IGNITABLE "ignitable"
+
+//-- atom/movable traits --
+/// Apply this trait when a movable atom is launched
+#define TRAIT_LAUNCHED "launched"
+/// Apply this trait when a movable atom is rebounding
+#define TRAIT_REBOUNDING "rebounding"
+
 //-- mob traits --
 /// Apply this to make a mob not dense, and remove it when you want it to no longer make them undense, other sources of undensity will still apply. Always define a unique source when adding a new instance of this!
 #define TRAIT_UNDENSE "undense"
@@ -257,8 +267,12 @@
 #define TRAIT_SPEC(spec_type) "t_spec_[spec_type]"
 /// If the mob won't drop items held in face slot when downed
 #define TRAIT_IRON_TEETH "t_iron_teeth"
+/// Mob is resistant to xenomorph weeds
+#define TRAIT_WEED_RESISTANT "weed_resistant"
+/// Mob can open xeno doors and hugger/traps ignore them
+#define TRAIT_XENO_RECOGNIZED "xeno_recognized"
 
-// -- ability traits --
+// -- general ability traits --
 /// Xenos with this trait cannot have plasma transferred to them
 #define TRAIT_ABILITY_NO_PLASMA_TRANSFER "t_ability_no_plasma_transfer"
 /// Shows that the xeno queen is on ovi
@@ -267,6 +281,25 @@
 #define TRAIT_ABILITY_BURROWED "t_ability_burrowed"
 /// Xenos with this trait can toggle long sight while resting.
 #define TRAIT_ABILITY_SIGHT_IGNORE_REST "t_ability_sight_ignore_rest"
+
+
+// -- specific ability traits --
+/// Used by defender to engage crest stance.
+#define TRAIT_ABILITY_CREST "t_ability_crest"
+/// Used by defender and steel crest to engage fortify stance.
+#define TRAIT_ABILITY_FORTIFY "t_ability_fortify"
+#define TRAIT_ABILITY_ASSASSINATE "t_ability_assassinate"
+#define TRAIT_ABILITY_INVIS "t_ability_invis"
+/// Used by dancer dodge ability.
+#define TRAIT_ABILITY_DODGE "t_ability_dodge"
+/// Used by xenos with spit_windup: TRUE, currently used only by boiler.
+#define TRAIT_ABILITY_BOMBARD "t_ability_bombard"
+/// Used by ravager pounce to charge at enemies.
+#define TRAIT_ABILITY_POUNCE_CHARGE "t_ability_pounce_charge"
+/// Used for empower windup before ravager get empowered.
+#define TRAIT_ABILITY_PRE_EMPOWER "t_ability_pre_empower"
+/// Used by empower to give ravager boost to abilities after meeting target threshold.
+#define TRAIT_ABILITY_SUPER_EMPOWER "t_ability_super_empower"
 /// Used by shielder to check stance.
 #define TRAIT_ABILITY_ENCLOSED_PLATES "t_ability_enclosed_plates"
 /// Used by shielder for reflective plates.
@@ -334,6 +367,9 @@
 //This item is being dissolved. Used by yautja_cleaner.
 #define TRAIT_ITEM_DISSOLVING "item_dissolving"
 
+/// This item can ignite other atoms
+#define TRAIT_IGNITER "t_item_igniter"
+
 //-- structure traits --
 // TABLE TRAITS
 /// If the table is being flipped, prevent any changes that will mess with adjacency handling
@@ -367,6 +403,10 @@ GLOBAL_LIST_INIT(mob_traits, list(
 	quirks have it's own panel so we don't need them here.
 */
 GLOBAL_LIST_INIT(traits_by_type, list(
+	/atom/movable = list(
+		"TRAIT_LAUNCHED" = TRAIT_LAUNCHED,
+		"TRAIT_REBOUNDING" = TRAIT_REBOUNDING,
+	),
 	/mob = list(
 		"TRAIT_KNOCKEDOUT" = TRAIT_KNOCKEDOUT,
 		"TRAIT_IMMOBILIZED" = TRAIT_IMMOBILIZED,
@@ -552,3 +592,9 @@ GLOBAL_LIST(trait_name_map)
 #define TURF_Z_TRANSPARENT_TRAIT "turf_z_transparent"
 /// traits from wall hiding
 #define WALL_HIDING_TRAIT "wallhiding"
+/// traits from reagents
+#define TRAIT_SOURCE_REAGENT(reagent_id) "reagent_[reagent_id]"
+/// traits from being launched
+#define LAUNCHED_TRAIT "launched"
+/// traits from rebounding
+#define REBOUNDING_TRAIT "rebounding"

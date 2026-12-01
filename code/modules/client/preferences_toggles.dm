@@ -65,6 +65,14 @@ CLIENT_VERB(togglerebootsound)
 	prefs.save_preferences()
 	to_chat(src, "You will [(prefs.toggles_sound & SOUND_REBOOT) ? "now" : "no longer"] hear server reboot sounds.")
 
+CLIENT_VERB(toggleroundendmusic)
+	set name = "Hear/Silence Round End Music"
+	set category = "Preferences.Sound"
+	set desc = "Toggles hearing the round end music."
+	prefs.toggles_sound ^= SOUND_ROUND_END
+	prefs.save_preferences()
+	to_chat(src, "You will [(prefs.toggles_sound & SOUND_ROUND_END ) ? "now" : "no longer"] hear the round end music.")
+
 CLIENT_VERB(togglemidis)
 	set name = "Silence Current Admin Sound"
 	set category = "Preferences.Sound"
@@ -446,6 +454,7 @@ CLIENT_VERB(toggle_prefs) // Toggle whether anything will happen when you click 
 			// Redundancy case, if defines ever get changed
 			prefs.auto_holotag = ALWAYS_TAG_PATIENTS
 	}
+	prefs.save_preferences()
 
 /client/proc/toggle_middle_mouse_swap_hands() //Toggle whether middle click swaps your hands
 	prefs.toggle_prefs ^= TOGGLE_MIDDLE_MOUSE_SWAP_HANDS
@@ -686,23 +695,8 @@ CLIENT_VERB(toggle_minimap_ceiling_protection)
 	if(!mob)
 		return
 
-	// Check cooldown
-	if(!COOLDOWN_FINISHED(src, ceiling_protection_toggle_cooldown))
-		to_chat(mob, SPAN_WARNING("You must wait [COOLDOWN_SECONDSLEFT(src, ceiling_protection_toggle_cooldown)] seconds before toggling ceiling protection again."))
-		return
-
-	prefs.show_minimap_ceiling_protection = !prefs.show_minimap_ceiling_protection
-
-	// Set cooldown
-	COOLDOWN_START(src, ceiling_protection_toggle_cooldown, 2 SECONDS)
-	prefs.save_preferences()
-	to_chat(mob, SPAN_NOTICE("Ceiling protection overlay [prefs.show_minimap_ceiling_protection ? "enabled" : "disabled"] on minimaps."))
-
-	// Refresh minimaps for this client
-	for(var/atom/movable/screen/minimap/mini_map in screen)
-		if(mini_map.assigned_map) // Skip shared popup maps
-			continue
-		mini_map.update_ceiling_overlay(src)
+	var/datum/action/minimap_ceiling/action = get_action(mob, /datum/action/minimap_ceiling)
+	action?.action_activate()
 
 //------------ GHOST PREFERENCES ---------------------------------
 
